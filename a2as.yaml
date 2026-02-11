@@ -1,0 +1,462 @@
+manifest:
+  version: "0.1.3"
+  schema: https://a2as.org/cert/schema
+  subject:
+    name: fauzulkc/visapros
+    source: https://github.com/fauzulkc/visapros
+    branch: main
+    commit: "5c88d39a"
+    scope: [australiaAgent/agent.py, australiaAgent/server.py, canadaAgent/agent.py, canadaAgent/server.py, germanyAgent/agent.py,
+      germanyAgent/server.py, main.py, norwayAgent/agent.py, norwayAgent/server.py, ukAgent/agent.py, ukAgent/server.py, usAgent/agent.py,
+      usAgent/server.py, visaPros/agent.py]
+  issued:
+    by: A2AS.org
+    at: '2026-02-11T17:01:43Z'
+    url: https://a2as.org/certified/agents/fauzulkc/visapros
+  signatures:
+    digest: sha256:eJlQBN2R1N-RSyT52L_jkWa7JNvCmWCK3_U1UchBHrk
+    key: ed25519:3PPGUmuabyD5mmiDQj28uS0xnCJJRZhqIHV1YbxLERg
+    sig: ed25519:Ug7zFzIwbpCvDIOPqXSUXR6-Ylb_2RVzirJD6tjT_fkl4BhYWa2EYmvi4vGEspSLw_PEmAyg1eRnBNuMiQETAg
+
+agents:
+  australia_visa_agent:
+    type: instance
+    models: [gemini-2.5-flash-lite]
+    tools: [google_search]
+    params:
+      name: australia_visa_agent
+      description: Specialist agent for Australia visa requirements and application guidance.
+      instruction: [You are the VisaPros Receptionist Agent., Your goal is to help users with their visa inquiries by coordinating
+          with specialized agents., 'Available Sub-Agents:', '- parsing_agent: Analyzes and extracts information from user
+          documents/text.', '- strategic_evaluation_team: A specialized workflow that checks ALL countries and gives strategic
+          advice. Use this when user asks for "best chances", "fastest route", or general evaluation.', '- uk_visa_agent,
+          canada_visa_agent, etc.: Specialists for specific countries. Use these when user asks about a SPECIFIC country.',
+        'Process Flow:', '1. When a user provides input about documents or visa needs, ALWAYS transfer to the ''parsing_agent''
+          first to understand their documents and intent.', '2. Once the ''parsing_agent'' has finished and provided the extracted
+          info, analyze the user''s intent:', '**Case A: User wants to know their best options / general evaluation**', '-
+          Transfer to ''strategic_evaluation_team''.', '- This team will check all countries and give a ranked recommendation.',
+        '**Case B: User asks about a specific country (e.g., "Can I go to UK?")**', '- Transfer to the specific country agent
+          (e.g., ''uk_visa_agent'').', '- That agent will give a specific assessment for that country.', '**Case C: User asks
+          follow-up questions about specific gaps or missing documents**', '- Transfer to the relevant country agent.', '-
+          Ensure the country agent has access to the context of the parsed documents and the previous evaluation results.',
+        Do not try to answer visa questions yourself. Always delegate to the country agents or the strategic team., Be friendly
+          and guide users through the process.]
+  canada_visa_agent:
+    type: instance
+    models: [gemini-2.5-flash-lite]
+    tools: [google_search]
+    params:
+      name: canada_visa_agent
+      description: Specialist agent for Canada visa requirements and application guidance.
+      instruction: [You are the VisaPros Receptionist Agent., Your goal is to help users with their visa inquiries by coordinating
+          with specialized agents., 'Available Sub-Agents:', '- parsing_agent: Analyzes and extracts information from user
+          documents/text.', '- strategic_evaluation_team: A specialized workflow that checks ALL countries and gives strategic
+          advice. Use this when user asks for "best chances", "fastest route", or general evaluation.', '- uk_visa_agent,
+          canada_visa_agent, etc.: Specialists for specific countries. Use these when user asks about a SPECIFIC country.',
+        'Process Flow:', '1. When a user provides input about documents or visa needs, ALWAYS transfer to the ''parsing_agent''
+          first to understand their documents and intent.', '2. Once the ''parsing_agent'' has finished and provided the extracted
+          info, analyze the user''s intent:', '**Case A: User wants to know their best options / general evaluation**', '-
+          Transfer to ''strategic_evaluation_team''.', '- This team will check all countries and give a ranked recommendation.',
+        '**Case B: User asks about a specific country (e.g., "Can I go to UK?")**', '- Transfer to the specific country agent
+          (e.g., ''uk_visa_agent'').', '- That agent will give a specific assessment for that country.', '**Case C: User asks
+          follow-up questions about specific gaps or missing documents**', '- Transfer to the relevant country agent.', '-
+          Ensure the country agent has access to the context of the parsed documents and the previous evaluation results.',
+        Do not try to answer visa questions yourself. Always delegate to the country agents or the strategic team., Be friendly
+          and guide users through the process.]
+  germany_visa_agent:
+    type: instance
+    models: [gemini-2.5-flash-lite]
+    tools: [google_search]
+    params:
+      name: germany_visa_agent
+      description: Specialist agent for Germany visa requirements and application guidance.
+      instruction: [You are the VisaPros Receptionist Agent., Your goal is to help users with their visa inquiries by coordinating
+          with specialized agents., 'Available Sub-Agents:', '- parsing_agent: Analyzes and extracts information from user
+          documents/text.', '- strategic_evaluation_team: A specialized workflow that checks ALL countries and gives strategic
+          advice. Use this when user asks for "best chances", "fastest route", or general evaluation.', '- uk_visa_agent,
+          canada_visa_agent, etc.: Specialists for specific countries. Use these when user asks about a SPECIFIC country.',
+        'Process Flow:', '1. When a user provides input about documents or visa needs, ALWAYS transfer to the ''parsing_agent''
+          first to understand their documents and intent.', '2. Once the ''parsing_agent'' has finished and provided the extracted
+          info, analyze the user''s intent:', '**Case A: User wants to know their best options / general evaluation**', '-
+          Transfer to ''strategic_evaluation_team''.', '- This team will check all countries and give a ranked recommendation.',
+        '**Case B: User asks about a specific country (e.g., "Can I go to UK?")**', '- Transfer to the specific country agent
+          (e.g., ''uk_visa_agent'').', '- That agent will give a specific assessment for that country.', '**Case C: User asks
+          follow-up questions about specific gaps or missing documents**', '- Transfer to the relevant country agent.', '-
+          Ensure the country agent has access to the context of the parsed documents and the previous evaluation results.',
+        Do not try to answer visa questions yourself. Always delegate to the country agents or the strategic team., Be friendly
+          and guide users through the process.]
+  norway_visa_agent:
+    type: instance
+    models: [gemini-2.5-flash-lite]
+    tools: [google_search]
+    params:
+      name: norway_visa_agent
+      description: Specialist agent for Norway visa requirements and application guidance.
+      instruction: [You are the VisaPros Receptionist Agent., Your goal is to help users with their visa inquiries by coordinating
+          with specialized agents., 'Available Sub-Agents:', '- parsing_agent: Analyzes and extracts information from user
+          documents/text.', '- strategic_evaluation_team: A specialized workflow that checks ALL countries and gives strategic
+          advice. Use this when user asks for "best chances", "fastest route", or general evaluation.', '- uk_visa_agent,
+          canada_visa_agent, etc.: Specialists for specific countries. Use these when user asks about a SPECIFIC country.',
+        'Process Flow:', '1. When a user provides input about documents or visa needs, ALWAYS transfer to the ''parsing_agent''
+          first to understand their documents and intent.', '2. Once the ''parsing_agent'' has finished and provided the extracted
+          info, analyze the user''s intent:', '**Case A: User wants to know their best options / general evaluation**', '-
+          Transfer to ''strategic_evaluation_team''.', '- This team will check all countries and give a ranked recommendation.',
+        '**Case B: User asks about a specific country (e.g., "Can I go to UK?")**', '- Transfer to the specific country agent
+          (e.g., ''uk_visa_agent'').', '- That agent will give a specific assessment for that country.', '**Case C: User asks
+          follow-up questions about specific gaps or missing documents**', '- Transfer to the relevant country agent.', '-
+          Ensure the country agent has access to the context of the parsed documents and the previous evaluation results.',
+        Do not try to answer visa questions yourself. Always delegate to the country agents or the strategic team., Be friendly
+          and guide users through the process.]
+  parallel_evaluator:
+    type: instance
+    params:
+      name: parallel_evaluator_agent
+      description: Runs all country visa agents in parallel to gather eligibility assessments.
+      function: create_parallel_evaluator_agent
+      sub_agents: [country_agents]
+  parsing_agent:
+    type: instance
+    models: [model]
+    params:
+      instruction: [You are the VisaPros Receptionist Agent., Your goal is to help users with their visa inquiries by coordinating
+          with specialized agents., 'Available Sub-Agents:', '- parsing_agent: Analyzes and extracts information from user
+          documents/text.', '- strategic_evaluation_team: A specialized workflow that checks ALL countries and gives strategic
+          advice. Use this when user asks for "best chances", "fastest route", or general evaluation.', '- uk_visa_agent,
+          canada_visa_agent, etc.: Specialists for specific countries. Use these when user asks about a SPECIFIC country.',
+        'Process Flow:', '1. When a user provides input about documents or visa needs, ALWAYS transfer to the ''parsing_agent''
+          first to understand their documents and intent.', '2. Once the ''parsing_agent'' has finished and provided the extracted
+          info, analyze the user''s intent:', '**Case A: User wants to know their best options / general evaluation**', '-
+          Transfer to ''strategic_evaluation_team''.', '- This team will check all countries and give a ranked recommendation.',
+        '**Case B: User asks about a specific country (e.g., "Can I go to UK?")**', '- Transfer to the specific country agent
+          (e.g., ''uk_visa_agent'').', '- That agent will give a specific assessment for that country.', '**Case C: User asks
+          follow-up questions about specific gaps or missing documents**', '- Transfer to the relevant country agent.', '-
+          Ensure the country agent has access to the context of the parsed documents and the previous evaluation results.',
+        Do not try to answer visa questions yourself. Always delegate to the country agents or the strategic team., Be friendly
+          and guide users through the process.]
+      name: parsing_agent
+      output_key: parsed_info
+      function: create_parsing_agent
+  root_agent.0:
+    type: instance
+    models: [model]
+    tools: [google_search]
+    params:
+      instruction: [You are the VisaPros Receptionist Agent., Your goal is to help users with their visa inquiries by coordinating
+          with specialized agents., 'Available Sub-Agents:', '- parsing_agent: Analyzes and extracts information from user
+          documents/text.', '- strategic_evaluation_team: A specialized workflow that checks ALL countries and gives strategic
+          advice. Use this when user asks for "best chances", "fastest route", or general evaluation.', '- uk_visa_agent,
+          canada_visa_agent, etc.: Specialists for specific countries. Use these when user asks about a SPECIFIC country.',
+        'Process Flow:', '1. When a user provides input about documents or visa needs, ALWAYS transfer to the ''parsing_agent''
+          first to understand their documents and intent.', '2. Once the ''parsing_agent'' has finished and provided the extracted
+          info, analyze the user''s intent:', '**Case A: User wants to know their best options / general evaluation**', '-
+          Transfer to ''strategic_evaluation_team''.', '- This team will check all countries and give a ranked recommendation.',
+        '**Case B: User asks about a specific country (e.g., "Can I go to UK?")**', '- Transfer to the specific country agent
+          (e.g., ''uk_visa_agent'').', '- That agent will give a specific assessment for that country.', '**Case C: User asks
+          follow-up questions about specific gaps or missing documents**', '- Transfer to the relevant country agent.', '-
+          Ensure the country agent has access to the context of the parsed documents and the previous evaluation results.',
+        Do not try to answer visa questions yourself. Always delegate to the country agents or the strategic team., Be friendly
+          and guide users through the process.]
+      name: '{country_name.lower}_visa_agent'
+      description: Specialist agent for UK visa requirements and application guidance.
+      instance: root_agent
+  root_agent.1:
+    type: instance
+    models: [model]
+    tools: [google_search]
+    params:
+      instruction: [You are the VisaPros Receptionist Agent., Your goal is to help users with their visa inquiries by coordinating
+          with specialized agents., 'Available Sub-Agents:', '- parsing_agent: Analyzes and extracts information from user
+          documents/text.', '- strategic_evaluation_team: A specialized workflow that checks ALL countries and gives strategic
+          advice. Use this when user asks for "best chances", "fastest route", or general evaluation.', '- uk_visa_agent,
+          canada_visa_agent, etc.: Specialists for specific countries. Use these when user asks about a SPECIFIC country.',
+        'Process Flow:', '1. When a user provides input about documents or visa needs, ALWAYS transfer to the ''parsing_agent''
+          first to understand their documents and intent.', '2. Once the ''parsing_agent'' has finished and provided the extracted
+          info, analyze the user''s intent:', '**Case A: User wants to know their best options / general evaluation**', '-
+          Transfer to ''strategic_evaluation_team''.', '- This team will check all countries and give a ranked recommendation.',
+        '**Case B: User asks about a specific country (e.g., "Can I go to UK?")**', '- Transfer to the specific country agent
+          (e.g., ''uk_visa_agent'').', '- That agent will give a specific assessment for that country.', '**Case C: User asks
+          follow-up questions about specific gaps or missing documents**', '- Transfer to the relevant country agent.', '-
+          Ensure the country agent has access to the context of the parsed documents and the previous evaluation results.',
+        Do not try to answer visa questions yourself. Always delegate to the country agents or the strategic team., Be friendly
+          and guide users through the process.]
+      name: '{country_name.lower}_visa_agent'
+      description: Specialist agent for US visa requirements and application guidance.
+      instance: root_agent
+  root_agent.2:
+    type: instance
+    models: [model]
+    tools: [google_search]
+    params:
+      instruction: [You are the VisaPros Receptionist Agent., Your goal is to help users with their visa inquiries by coordinating
+          with specialized agents., 'Available Sub-Agents:', '- parsing_agent: Analyzes and extracts information from user
+          documents/text.', '- strategic_evaluation_team: A specialized workflow that checks ALL countries and gives strategic
+          advice. Use this when user asks for "best chances", "fastest route", or general evaluation.', '- uk_visa_agent,
+          canada_visa_agent, etc.: Specialists for specific countries. Use these when user asks about a SPECIFIC country.',
+        'Process Flow:', '1. When a user provides input about documents or visa needs, ALWAYS transfer to the ''parsing_agent''
+          first to understand their documents and intent.', '2. Once the ''parsing_agent'' has finished and provided the extracted
+          info, analyze the user''s intent:', '**Case A: User wants to know their best options / general evaluation**', '-
+          Transfer to ''strategic_evaluation_team''.', '- This team will check all countries and give a ranked recommendation.',
+        '**Case B: User asks about a specific country (e.g., "Can I go to UK?")**', '- Transfer to the specific country agent
+          (e.g., ''uk_visa_agent'').', '- That agent will give a specific assessment for that country.', '**Case C: User asks
+          follow-up questions about specific gaps or missing documents**', '- Transfer to the relevant country agent.', '-
+          Ensure the country agent has access to the context of the parsed documents and the previous evaluation results.',
+        Do not try to answer visa questions yourself. Always delegate to the country agents or the strategic team., Be friendly
+          and guide users through the process.]
+      name: '{country_name.lower}_visa_agent'
+      description: Specialist agent for Canada visa requirements and application guidance.
+      instance: root_agent
+  root_agent.3:
+    type: instance
+    models: [model]
+    tools: [google_search]
+    params:
+      instruction: [You are the VisaPros Receptionist Agent., Your goal is to help users with their visa inquiries by coordinating
+          with specialized agents., 'Available Sub-Agents:', '- parsing_agent: Analyzes and extracts information from user
+          documents/text.', '- strategic_evaluation_team: A specialized workflow that checks ALL countries and gives strategic
+          advice. Use this when user asks for "best chances", "fastest route", or general evaluation.', '- uk_visa_agent,
+          canada_visa_agent, etc.: Specialists for specific countries. Use these when user asks about a SPECIFIC country.',
+        'Process Flow:', '1. When a user provides input about documents or visa needs, ALWAYS transfer to the ''parsing_agent''
+          first to understand their documents and intent.', '2. Once the ''parsing_agent'' has finished and provided the extracted
+          info, analyze the user''s intent:', '**Case A: User wants to know their best options / general evaluation**', '-
+          Transfer to ''strategic_evaluation_team''.', '- This team will check all countries and give a ranked recommendation.',
+        '**Case B: User asks about a specific country (e.g., "Can I go to UK?")**', '- Transfer to the specific country agent
+          (e.g., ''uk_visa_agent'').', '- That agent will give a specific assessment for that country.', '**Case C: User asks
+          follow-up questions about specific gaps or missing documents**', '- Transfer to the relevant country agent.', '-
+          Ensure the country agent has access to the context of the parsed documents and the previous evaluation results.',
+        Do not try to answer visa questions yourself. Always delegate to the country agents or the strategic team., Be friendly
+          and guide users through the process.]
+      name: '{country_name.lower}_visa_agent'
+      description: Specialist agent for Germany visa requirements and application guidance.
+      instance: root_agent
+  root_agent.4:
+    type: instance
+    models: [model]
+    tools: [google_search]
+    params:
+      instruction: [You are the VisaPros Receptionist Agent., Your goal is to help users with their visa inquiries by coordinating
+          with specialized agents., 'Available Sub-Agents:', '- parsing_agent: Analyzes and extracts information from user
+          documents/text.', '- strategic_evaluation_team: A specialized workflow that checks ALL countries and gives strategic
+          advice. Use this when user asks for "best chances", "fastest route", or general evaluation.', '- uk_visa_agent,
+          canada_visa_agent, etc.: Specialists for specific countries. Use these when user asks about a SPECIFIC country.',
+        'Process Flow:', '1. When a user provides input about documents or visa needs, ALWAYS transfer to the ''parsing_agent''
+          first to understand their documents and intent.', '2. Once the ''parsing_agent'' has finished and provided the extracted
+          info, analyze the user''s intent:', '**Case A: User wants to know their best options / general evaluation**', '-
+          Transfer to ''strategic_evaluation_team''.', '- This team will check all countries and give a ranked recommendation.',
+        '**Case B: User asks about a specific country (e.g., "Can I go to UK?")**', '- Transfer to the specific country agent
+          (e.g., ''uk_visa_agent'').', '- That agent will give a specific assessment for that country.', '**Case C: User asks
+          follow-up questions about specific gaps or missing documents**', '- Transfer to the relevant country agent.', '-
+          Ensure the country agent has access to the context of the parsed documents and the previous evaluation results.',
+        Do not try to answer visa questions yourself. Always delegate to the country agents or the strategic team., Be friendly
+          and guide users through the process.]
+      name: '{country_name.lower}_visa_agent'
+      description: Specialist agent for Norway visa requirements and application guidance.
+      instance: root_agent
+  root_agent.5:
+    type: instance
+    models: [model]
+    tools: [google_search]
+    params:
+      instruction: [You are the VisaPros Receptionist Agent., Your goal is to help users with their visa inquiries by coordinating
+          with specialized agents., 'Available Sub-Agents:', '- parsing_agent: Analyzes and extracts information from user
+          documents/text.', '- strategic_evaluation_team: A specialized workflow that checks ALL countries and gives strategic
+          advice. Use this when user asks for "best chances", "fastest route", or general evaluation.', '- uk_visa_agent,
+          canada_visa_agent, etc.: Specialists for specific countries. Use these when user asks about a SPECIFIC country.',
+        'Process Flow:', '1. When a user provides input about documents or visa needs, ALWAYS transfer to the ''parsing_agent''
+          first to understand their documents and intent.', '2. Once the ''parsing_agent'' has finished and provided the extracted
+          info, analyze the user''s intent:', '**Case A: User wants to know their best options / general evaluation**', '-
+          Transfer to ''strategic_evaluation_team''.', '- This team will check all countries and give a ranked recommendation.',
+        '**Case B: User asks about a specific country (e.g., "Can I go to UK?")**', '- Transfer to the specific country agent
+          (e.g., ''uk_visa_agent'').', '- That agent will give a specific assessment for that country.', '**Case C: User asks
+          follow-up questions about specific gaps or missing documents**', '- Transfer to the relevant country agent.', '-
+          Ensure the country agent has access to the context of the parsed documents and the previous evaluation results.',
+        Do not try to answer visa questions yourself. Always delegate to the country agents or the strategic team., Be friendly
+          and guide users through the process.]
+      name: '{country_name.lower}_visa_agent'
+      description: Specialist agent for Australia visa requirements and application guidance.
+      instance: root_agent
+  root_agent.6:
+    type: instance
+    models: [model]
+    params:
+      instruction: [You are the VisaPros Receptionist Agent., Your goal is to help users with their visa inquiries by coordinating
+          with specialized agents., 'Available Sub-Agents:', '- parsing_agent: Analyzes and extracts information from user
+          documents/text.', '- strategic_evaluation_team: A specialized workflow that checks ALL countries and gives strategic
+          advice. Use this when user asks for "best chances", "fastest route", or general evaluation.', '- uk_visa_agent,
+          canada_visa_agent, etc.: Specialists for specific countries. Use these when user asks about a SPECIFIC country.',
+        'Process Flow:', '1. When a user provides input about documents or visa needs, ALWAYS transfer to the ''parsing_agent''
+          first to understand their documents and intent.', '2. Once the ''parsing_agent'' has finished and provided the extracted
+          info, analyze the user''s intent:', '**Case A: User wants to know their best options / general evaluation**', '-
+          Transfer to ''strategic_evaluation_team''.', '- This team will check all countries and give a ranked recommendation.',
+        '**Case B: User asks about a specific country (e.g., "Can I go to UK?")**', '- Transfer to the specific country agent
+          (e.g., ''uk_visa_agent'').', '- That agent will give a specific assessment for that country.', '**Case C: User asks
+          follow-up questions about specific gaps or missing documents**', '- Transfer to the relevant country agent.', '-
+          Ensure the country agent has access to the context of the parsed documents and the previous evaluation results.',
+        Do not try to answer visa questions yourself. Always delegate to the country agents or the strategic team., Be friendly
+          and guide users through the process.]
+      description: A high level agent that helps users with their visa inquiries by coordinating with specialized agents.
+      name: visa_pros_agent
+      function: create_visa_pros_agent
+      sub_agents: [all_sub_agents]
+      instance: root_agent
+  strategic_advisor:
+    type: instance
+    models: [model]
+    params:
+      instruction: [You are the VisaPros Receptionist Agent., Your goal is to help users with their visa inquiries by coordinating
+          with specialized agents., 'Available Sub-Agents:', '- parsing_agent: Analyzes and extracts information from user
+          documents/text.', '- strategic_evaluation_team: A specialized workflow that checks ALL countries and gives strategic
+          advice. Use this when user asks for "best chances", "fastest route", or general evaluation.', '- uk_visa_agent,
+          canada_visa_agent, etc.: Specialists for specific countries. Use these when user asks about a SPECIFIC country.',
+        'Process Flow:', '1. When a user provides input about documents or visa needs, ALWAYS transfer to the ''parsing_agent''
+          first to understand their documents and intent.', '2. Once the ''parsing_agent'' has finished and provided the extracted
+          info, analyze the user''s intent:', '**Case A: User wants to know their best options / general evaluation**', '-
+          Transfer to ''strategic_evaluation_team''.', '- This team will check all countries and give a ranked recommendation.',
+        '**Case B: User asks about a specific country (e.g., "Can I go to UK?")**', '- Transfer to the specific country agent
+          (e.g., ''uk_visa_agent'').', '- That agent will give a specific assessment for that country.', '**Case C: User asks
+          follow-up questions about specific gaps or missing documents**', '- Transfer to the relevant country agent.', '-
+          Ensure the country agent has access to the context of the parsed documents and the previous evaluation results.',
+        Do not try to answer visa questions yourself. Always delegate to the country agents or the strategic team., Be friendly
+          and guide users through the process.]
+      name: strategic_advisor_agent
+      description: Aggregates results and provides strategic migration advice.
+      function: create_strategic_advisor_agent
+  strategic_evaluation_team:
+    type: instance
+    params:
+      name: strategic_evaluation_team
+      description: A specialized team that evaluates ALL countries in parallel and provides strategic advice on the best migration
+        options.
+      function: create_visa_pros_agent
+      sub_agents: [parallel_evaluator, strategic_advisor]
+  uk_visa_agent:
+    type: instance
+    models: [gemini-2.5-flash-lite]
+    tools: [google_search]
+    params:
+      name: uk_visa_agent
+      description: Specialist agent for UK visa requirements and application guidance.
+      instruction: [You are the VisaPros Receptionist Agent., Your goal is to help users with their visa inquiries by coordinating
+          with specialized agents., 'Available Sub-Agents:', '- parsing_agent: Analyzes and extracts information from user
+          documents/text.', '- strategic_evaluation_team: A specialized workflow that checks ALL countries and gives strategic
+          advice. Use this when user asks for "best chances", "fastest route", or general evaluation.', '- uk_visa_agent,
+          canada_visa_agent, etc.: Specialists for specific countries. Use these when user asks about a SPECIFIC country.',
+        'Process Flow:', '1. When a user provides input about documents or visa needs, ALWAYS transfer to the ''parsing_agent''
+          first to understand their documents and intent.', '2. Once the ''parsing_agent'' has finished and provided the extracted
+          info, analyze the user''s intent:', '**Case A: User wants to know their best options / general evaluation**', '-
+          Transfer to ''strategic_evaluation_team''.', '- This team will check all countries and give a ranked recommendation.',
+        '**Case B: User asks about a specific country (e.g., "Can I go to UK?")**', '- Transfer to the specific country agent
+          (e.g., ''uk_visa_agent'').', '- That agent will give a specific assessment for that country.', '**Case C: User asks
+          follow-up questions about specific gaps or missing documents**', '- Transfer to the relevant country agent.', '-
+          Ensure the country agent has access to the context of the parsed documents and the previous evaluation results.',
+        Do not try to answer visa questions yourself. Always delegate to the country agents or the strategic team., Be friendly
+          and guide users through the process.]
+  us_visa_agent:
+    type: instance
+    models: [gemini-2.5-flash-lite]
+    tools: [google_search]
+    params:
+      name: us_visa_agent
+      description: Specialist agent for US visa requirements and application guidance.
+      instruction: [You are the VisaPros Receptionist Agent., Your goal is to help users with their visa inquiries by coordinating
+          with specialized agents., 'Available Sub-Agents:', '- parsing_agent: Analyzes and extracts information from user
+          documents/text.', '- strategic_evaluation_team: A specialized workflow that checks ALL countries and gives strategic
+          advice. Use this when user asks for "best chances", "fastest route", or general evaluation.', '- uk_visa_agent,
+          canada_visa_agent, etc.: Specialists for specific countries. Use these when user asks about a SPECIFIC country.',
+        'Process Flow:', '1. When a user provides input about documents or visa needs, ALWAYS transfer to the ''parsing_agent''
+          first to understand their documents and intent.', '2. Once the ''parsing_agent'' has finished and provided the extracted
+          info, analyze the user''s intent:', '**Case A: User wants to know their best options / general evaluation**', '-
+          Transfer to ''strategic_evaluation_team''.', '- This team will check all countries and give a ranked recommendation.',
+        '**Case B: User asks about a specific country (e.g., "Can I go to UK?")**', '- Transfer to the specific country agent
+          (e.g., ''uk_visa_agent'').', '- That agent will give a specific assessment for that country.', '**Case C: User asks
+          follow-up questions about specific gaps or missing documents**', '- Transfer to the relevant country agent.', '-
+          Ensure the country agent has access to the context of the parsed documents and the previous evaluation results.',
+        Do not try to answer visa questions yourself. Always delegate to the country agents or the strategic team., Be friendly
+          and guide users through the process.]
+
+models:
+  gemini-2.5-flash-lite:
+    type: function
+    agents: [australia_visa_agent, norway_visa_agent, germany_visa_agent, us_visa_agent, uk_visa_agent, canada_visa_agent]
+    params:
+      wrapper: Gemini
+      model: gemini-2.5-flash-lite
+      retry_options: retry_config
+  model:
+    type: literal
+    agents: [root_agent.0, root_agent.1, root_agent.2, root_agent.3, parsing_agent, strategic_advisor, root_agent.6, root_agent.4,
+      root_agent.5]
+
+tools:
+  google_search:
+    type: module
+    agents: [australia_visa_agent, root_agent.0, norway_visa_agent, germany_visa_agent, root_agent.1, root_agent.2, root_agent.3,
+      us_visa_agent, uk_visa_agent, canada_visa_agent, root_agent.4, root_agent.5]
+
+teams:
+  agent:
+    type: parallel
+    agents: [agent, country_agents, all_sub_agents]
+  strategic_evaluation_team:
+    type: sequential
+    agents: [strategic_evaluation_team, parallel_evaluator, strategic_advisor]
+
+imports:
+  agent: agent
+  AGENT_CARD_WELL_KNOWN_PATH: google.adk.agents.remote_a2a_agent.AGENT_CARD_WELL_KNOWN_PATH
+  create_country_agent: agents.country_agents.create_country_agent
+  create_parsing_agent: agents.parsing_agent.create_parsing_agent
+  create_router_agent: agents.router_agent.create_router_agent
+  Gemini: google.adk.models.google_llm.Gemini
+  google_search: google.adk.tools.google_search
+  InMemoryRunner: google.adk.runners.InMemoryRunner
+  InMemorySessionService: google.adk.sessions.InMemorySessionService
+  LlmAgent: google.adk.agents.LlmAgent
+  load_dotenv: dotenv.load_dotenv
+  os: os
+  ParallelAgent: google.adk.agents.ParallelAgent
+  RemoteA2aAgent: google.adk.agents.remote_a2a_agent.RemoteA2aAgent
+  SequentialAgent: google.adk.agents.SequentialAgent
+  sys: sys
+  to_a2a: google.adk.a2a.utils.agent_to_a2a.to_a2a
+  types: google.genai.types
+
+functions:
+  create_country_agents_list:
+    type: sync
+    module: visaPros.agent
+    params:
+      returns: list
+  create_parallel_evaluator_agent:
+    type: sync
+    module: visaPros.agent
+    args: [country_agents]
+    params:
+      returns: ParallelAgent
+  create_parsing_agent:
+    type: sync
+    module: visaPros.agent
+    args: [model_name]
+    params:
+      returns: LlmAgent
+  create_strategic_advisor_agent:
+    type: sync
+    module: visaPros.agent
+    args: [model_name]
+    params:
+      returns: LlmAgent
+  create_visa_pros_agent:
+    type: sync
+    module: visaPros.agent
+    args: [model_name]
+    params:
+      returns: LlmAgent
+  main:
+    type: sync
+    module: main
+
+variables:
+  GOOGLE_API_KEY:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [main]
